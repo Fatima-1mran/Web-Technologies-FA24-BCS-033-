@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Products</title>
+</head>
+<body>
+  <h1>Products</h1>
+  <ul id="list"></ul>
+
+  <script>
+    const list = document.getElementById("list");
+
+    fetch("http://localhost:3000/api/products")
+      .then(function (response) {
+        return response.json();
+      })
+      .then(function (products) {
+        for (let i = 0; i < products.length; i++) {
+          const li = document.createElement("li");
+          li.textContent = products[i].name + " - Rs. " + products[i].price;
+          list.appendChild(li);
+        }
+      })
+      .catch(function () {
+        list.textContent = "Could not load products. Is the server running?";
+      });
+  </script>
+</body>
+</html>
