@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Assignment 4 - Completion Report</title>
+<style>
+  body { font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; line-height: 1.5; color: #222; max-width: 900px; margin: 0 auto; padding: 20px; }
+  h1 { font-size: 24px; border-bottom: 2px solid #111; padding-bottom: 8px; }
+  h2 { font-size: 18px; margin-top: 24px; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+  th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; font-size: 13px; }
+  th { background: #f0f0f0; }
+  .shot { margin: 14px 0; border: 1px solid #ccc; background: #fff; }
+  .shot img { display: block; max-width: 100%; }
+  .shot-cap { padding: 6px 10px; font-size: 12px; color: #555; border-top: 1px solid #ccc; }
+  .badge { display: inline-block; background: #1f1f24; color: #fff; font-size: 11px; padding: 2px 8px; border-radius: 10px; margin-right: 6px; }
+  .small { font-size: 12px; color: #555; }
+  pre { background: #f6f6f6; padding: 10px; border: 1px solid #ddd; font-size: 12px; overflow: auto; }
+</style>
+</head>
+<body>
+
+<h1>Assignment 4 — A Real Backend: API, Database, and Login<br/><span style="font-size:16px; font-weight:normal">Completion Report</span></h1>
+
+<p><b>Course:</b> Web Technologies (CSC336) &nbsp;|&nbsp; <b>Student:</b> Fatima Khan (FA24-BCS-033) &nbsp;|&nbsp; <b>Assignment:</b> 4 (Hard capstone)</p>
+<p><b>Reference site:</b> Same reference site as Assignment 2 — Ray-Ban Global, https://www.ray-ban.com/global</p>
+
+<h2>What was built</h2>
+<p>The static <code>products.json</code> from Assignment 3 was replaced with a real backend server and a real database, and user accounts were added.</p>
+<table>
+  <tr><th>Stack</th><td><span class="badge">Node.js</span> <span class="badge">Express</span> <span class="badge">MongoDB</span> <span class="badge">JWT</span> <span class="badge">bcryptjs</span></td></tr>
+  <tr><th>Backend folder</th><td><code>server/</code> (Express app, route files, custom middleware, seed data, run notes)</td></tr>
+  <tr><th>Database</th><td>MongoDB Community Server, <code>mongodb://127.0.0.1:27017</code>, database <code>assignment4</code>. Collections: <code>products</code> (seeded from Assignment 3's <code>products.json</code>), <code>users</code>, <code>orders</code>.</td></tr>
+  <tr><th>Passwords</th><td>Hashed with <code>bcryptjs</code> (10 salt rounds) before storage — never plain text.</td></tr>
+  <tr><th>Authentication</th><td>Token-based (JWT, 7-day expiry) issued on <code>/api/auth/register</code> and <code>/api/auth/login</code>, sent as <code>Authorization: Bearer &lt;token&gt;</code>.</td></tr>
+  <tr><th>Frontend</th><td>Assignment 3 shop updated to call the API via <code>fetch</code> (<code>api.js</code>), plus new <code>login.html</code> and <code>register.html</code>. Checkout calls the protected <code>POST /api/orders</code> and ties the order to the logged-in user.</td></tr>
+</table>
+
+<h2>API endpoints (genuine REST API)</h2>
+<table>
+  <tr><th>Method</th><th>Endpoint</th><th>Description</th><th>Auth</th><th>Status codes</th></tr>
+  <tr><td>GET</td><td><code>/api/products</code></td><td>List all products from the database</td><td>No</td><td>200</td></tr>
+  <tr><td>GET</td><td><code>/api/products/:id</code></td><td>Single product's details</td><td>No</td><td>200, 404</td></tr>
+  <tr><td>POST</td><td><code>/api/auth/register</code></td><td>Create account (bcrypt-hashed password)</td><td>No</td><td>201, 400</td></tr>
+  <tr><td>POST</td><td><code>/api/auth/login</code></td><td>Log in, returns JWT token</td><td>No</td><td>200, 400, 401</td></tr>
+  <tr><td>POST</td><td><code>/api/orders</code></td><td>Create order from current cart, tied to logged-in user</td><td><b>Yes (Bearer)</b></td><td>201, 400, 401, 404</td></tr>
+</table>
+<p class="small">Unknown API routes return 404; server errors return 500.</p>
+
+<h2>Custom middleware (Lectures 18–21)</h2>
+<ul>
+  <li><b>Request logger</b> (<code>server/middleware/logger.js</code>): logs timestamp, method, URL, status code and response time for every request.</li>
+  <li><b>Auth check</b> (<code>server/middleware/auth.js</code>): verifies the JWT bearer token, sets <code>req.user</code>, returns 401 when missing/invalid — protects <code>POST /api/orders</code>.</li>
+</ul>
+
+<h2>Evidence — successful API calls</h2>
+<p>The screenshots below were captured in Chrome (DevTools Protocol) while the backend ran on <code>http://localhost:3000</code> and the frontend on <code>http://localhost:8000</code>. Chrome's Network tab recorded <b>Fetch 200 http://localhost:3000/api/products</b> when the homepage loaded, and a full purchase flow was completed end-to-end (order <b>#703e53</b>, USD 570.00, stored in MongoDB tied to the logged-in user).</p>
+
+<div class="shot">
+  <img src="screenshots/shot-api-products.png" alt="API products response" />
+  <div class="shot-cap">GET /api/products called directly in the browser — 200 OK with the product list from MongoDB (Network tab: Fetch 200).</div>
+</div>
+
+<div class="shot">
+  <img src="screenshots/shot-homepage.png" alt="Homepage" />
+  <div class="shot-cap">Homepage rendering products fetched live from the REST API (<code>GET /api/products</code>) instead of a local JSON file.</div>
+</div>
+
+<div class="shot">
+  <img src="screenshots/shot-login.png" alt="Login page" />
+  <div class="shot-cap">New login page — calls <code>POST /api/auth/login</code>; the issued JWT is stored and sent with protected requests.</div>
+</div>
+
+<div class="shot">
+  <img src="screenshots/shot-product.png" alt="Product page" />
+  <div class="shot-cap">Product detail page loading one product from <code>GET /api/products/rb2236</code>.</div>
+</div>
+
+<div class="shot">
+  <img src="screenshots/shot-e2e-order.png" alt="Order success" />
+  <div class="shot-cap">Checkout placing an order via the protected <code>POST /api/orders</code> endpoint — success page shows order #703e53, total USD 570.00, confirmed in the <code>orders</code> collection of MongoDB with the logged-in user.</div>
+</div>
+
+<h2>How to run</h2>
+<pre># 1. Start MongoDB (dbpath must exist)
+mongod --dbpath C:\path\to\mongodb\data --bind_ip 127.0.0.1 --port 27017
+
+# 2. Backend
+cd assignment-4\server
+npm install
+npm start          # API on http://localhost:3000
+
+# 3. Frontend (fetch requires a local server, not file://)
+cd assignment-4
+python -m http.server 8000   # or VS Code Live Server on index.html
+# then open http://localhost:8000</pre>
+<p class="small">Full details: <code>server/README.md</code>. Root deliverables: this PDF, <code>README.md</code> ("same reference site as Assignment 2"), the updated frontend, and the <code>server/</code> backend.</p>
+
+</body>
+</html>
