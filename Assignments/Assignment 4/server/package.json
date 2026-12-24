@@ -1,21 +1,19 @@
 {
-  "name": "assignment-4-backend",
+  "name": "rayban-clone-server",
   "version": "1.0.0",
-  "description": "Assignment 4 backend - REST API with Node.js, Express, MongoDB and JWT authentication",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "dev": "node server.js"
+    "seed": "node seed.js"
   },
   "dependencies": {
-    "bcryptjs": "^2.4.3",
+    "bcrypt": "^6.0.0",
     "cors": "^2.8.5",
-    "dotenv": "^16.4.7",
-    "express": "^5.3.0",
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
     "jsonwebtoken": "^9.0.2",
-    "mongodb": "^6.12.0"
-  },
-  "engines": {
-    "node": ">=18.0.0"
+    "mongoose": "^8.9.0",
+    "morgan": "^1.10.0"
   }
 }
