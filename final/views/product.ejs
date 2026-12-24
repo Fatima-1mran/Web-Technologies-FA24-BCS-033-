@@ -1,29 +1,31 @@
 <%- include("partials/header") %>
     <div class="page-top">
       <p class="breadcrumb-text">
-        <a href="/">Home</a> / RB2236
+        <a href="/">Home</a> / <%= product.category %> / <%= product.name %>
       </p>
     </div>
 
     <div class="product-page">
       <div class="row">
         <div class="col-md-6">
-          <img class="big-img" src="/assets/products/rb2236.jpg" alt="RB2236 sunglasses" />
+          <% if (product.image) { %>
+            <img class="big-img" src="<%= product.image %>" alt="<%= product.name %>" />
+          <% } %>
         </div>
 
         <div class="col-md-6">
           <div class="detail-box">
-            <h1 class="detail-name">RB2236</h1>
-            <p class="detail-price">USD 184.00</p>
-            <p class="detail-text">
-              A slim rectangular frame with a bold Havana pattern and dark grey lenses.
-            </p>
+            <h1 class="detail-name"><%= product.name %></h1>
+            <p class="detail-price">USD <%= product.price.toFixed(2) %></p>
+            <p class="detail-sub">Category: <%= product.category %></p>
+            <p class="detail-text"><%= product.description %></p>
+            <p><b><%= product.stock > 0 ? "In stock" : "Out of stock" %></b></p>
 
             <div class="qty-row">
               <label for="qty">QUANTITY</label>
               <input class="qty-box" id="qty" type="number" min="1" max="10" value="1" />
             </div>
-            <button class="big-add-btn" type="button">ADD TO CART</button>
+            <button class="big-add-btn" type="button" <%= product.stock === 0 ? "disabled" : "" %>>ADD TO CART</button>
 
             <div class="detail-list">
               <p>Free standard shipping on all orders</p>

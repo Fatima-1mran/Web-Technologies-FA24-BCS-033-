@@ -24,6 +24,15 @@ app.use(express.static(path.join(__dirname, "public")));
 
 app.use("/", shopRoutes);
 
+app.use((req, res) => {
+  res.status(404).render("404", { title: "Page not found | Ray-Ban", message: "Page not found" });
+});
+
+app.use((err, req, res, next) => {
+  console.error(err);
+  res.status(500).render("500", { title: "Error | Ray-Ban" });
+});
+
 mongoose
   .connect(process.env.MONGO_URI)
   .then(() => {

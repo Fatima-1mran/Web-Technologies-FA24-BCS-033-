@@ -1227,3 +1227,19 @@ body {
     width: 90px;
   }
 }
+
+.card-list {
+  justify-content: flex-start;
+  column-gap: 0.8%;
+}
+
+.card-link {
+  display: inline-block;
+  text-decoration: none;
+}
+
+.message-page {
+  text-align: center;
+  padding-top: 60px;
+}
+

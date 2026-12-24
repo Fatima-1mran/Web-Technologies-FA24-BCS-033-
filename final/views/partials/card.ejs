@@ -1,0 +1,23 @@
+<div class="big-card">
+  <div class="card-top">
+    <% if (p.stock === 0) { %>
+      <span class="new-tag">Out of stock</span>
+    <% } else { %>
+      <span></span>
+    <% } %>
+    <img class="heart" src="/assets/heart.svg" alt="heart" />
+  </div>
+  <a href="/products/<%= p._id %>">
+    <div class="card-img-box">
+      <% if (p.image) { %>
+        <img class="card-img" src="<%= p.image %>" alt="<%= p.name %>" />
+      <% } %>
+    </div>
+  </a>
+  <div class="card-text">
+    <p class="card-name"><%= p.name %></p>
+    <p class="card-price">USD <%= p.price.toFixed(2) %></p>
+    <p class="card-small"><%= p.category %></p>
+    <a class="add-btn card-link" href="/products/<%= p._id %>">VIEW DETAILS</a>
+  </div>
+</div>
