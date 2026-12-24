@@ -1,0 +1,28 @@
+<%- include("partials/header") %>
+
+    <div class="page-top">
+      <p class="breadcrumb-text"><a href="/">Home</a> / Login</p>
+      <h1 class="page-title">LOGIN</h1>
+    </div>
+
+    <div class="cart-page auth-page">
+      <form class="auth-form" id="login-form" novalidate>
+        <label for="email">EMAIL</label>
+        <input id="email" type="email" placeholder="name@example.com" />
+        <span class="error-text" id="email-error"></span>
+        <label for="password">PASSWORD</label>
+        <input id="password" type="password" placeholder="At least 6 characters" />
+        <span class="error-text" id="password-error"></span>
+
+        <button class="big-add-btn" type="submit">LOG IN</button>
+        <span class="error-text" id="form-error"></span>
+        <p>New here? <a href="/register"><u>Create an account</u></a></p>
+      </form>
+
+      <div id="logged-in" style="display: none">
+        <p class="cart-empty">You are logged in as <b id="user-name"></b>.</p>
+        <button class="big-add-btn" id="logout-btn" type="button">LOG OUT</button>
+      </div>
+    </div>
+
+<%- include("partials/footer", { script: "auth.js" }) %>
