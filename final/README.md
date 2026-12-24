@@ -3,14 +3,16 @@
 **Name:** Fatima Khan
 **Roll number:** FA24-BCS-033
 
-| Number | Working | Value |
-| --- | --- | --- |
-| N | last two digits | 33 |
-| P (products seeded) | (33 mod 5) + 8 | 11 |
-| S (products per page) | (33 mod 4) + 4 | 5 |
-| L (low stock limit) | (33 mod 6) + 2 | 5 |
+| Number                | Working         | Value |
+| --------------------- | --------------- | ----- |
+| N                     | last two digits | 33    |
+| P (products seeded)   | (33 mod 5) + 8  | 11    |
+| S (products per page) | (33 mod 4) + 4  | 5     |
+| L (low stock limit)   | (33 mod 6) + 2  | 5     |
 
-Same reference site as Assignment 2: https://www.ray-ban.com/global. The Express setup is reused from my Assignment 4, as allowed by the instructor.
+- Baseline commit: a copy of my Assignment 4, as the instructor allowed
+- Removed: the `assignment 4/` folder from that copy
+- Pages are now in `views/`, with styles and images in `public/`
 
 ## How to run
 
@@ -21,12 +23,12 @@ Needs Node.js 18+ and MongoDB.
 3. `npm run seed`
 4. `npm start`, then open http://localhost:3000
 
-| Variable | Meaning |
-| --- | --- |
-| `PORT` | Server port (3000 if not set) |
-| `MONGO_URI` | MongoDB connection string |
+| Variable         | Meaning                              |
+| ---------------- | ------------------------------------ |
+| `PORT`           | Server port (3000 if not set)        |
+| `MONGO_URI`      | MongoDB connection string            |
 | `SESSION_SECRET` | Secret that signs the session cookie |
-| `ADMIN_PASSWORD` | Password for the admin panel |
+| `ADMIN_PASSWORD` | Password for the admin panel         |
 
 ## Routes
 
