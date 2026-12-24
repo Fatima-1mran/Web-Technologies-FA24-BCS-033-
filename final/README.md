@@ -10,9 +10,7 @@
 | S (products per page) | (33 mod 4) + 4  | 5     |
 | L (low stock limit)   | (33 mod 6) + 2  | 5     |
 
-- Baseline commit: a copy of my Assignment 4, as the instructor allowed
-- Removed: the `assignment 4/` folder from that copy
-- Pages are now in `views/`, with styles and images in `public/`
+Same reference site as Assignment 2: https://www.ray-ban.com/global. The Express setup is reused from my Assignment 4, as allowed by the instructor.
 
 ## How to run
 
@@ -54,8 +52,9 @@ Needs Node.js 18+ and MongoDB.
 - Added: `views/index.ejs`, `views/product.ejs`, `views/404.ejs`, `views/500.ejs`
 - Added: `views/partials/header.ejs`, `footer.ejs`, `card.ejs`, `messages.ejs`, `adminbar.ejs`
 - Added: `views/admin/login.ejs`, `products.ejs`, `form.ejs`
-- Moved: `styles.css` and `assets/` into `public/` (new styles added at the end of `styles.css`)
-- Removed: `index.html`, `product.html`, `sunglasses.html`
+- Baseline commit: a copy of my Assignment 4, as the instructor allowed
+- Removed: the `assignment 4/` folder from that copy
+- Pages are now in `views/`, with styles and images in `public/`
 - Changed: `README.md`
 - Added: `FA24-BCS-033-final.pdf`
 
