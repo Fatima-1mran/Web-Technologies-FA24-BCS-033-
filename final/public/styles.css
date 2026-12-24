@@ -1227,29 +1227,3 @@ body {
     width: 90px;
   }
 }
-
-.auth-page {
-  max-width: 460px;
-}
-
-.auth-form label {
-  display: block;
-  margin-top: 18px;
-  font-size: 12px;
-  font-weight: bold;
-}
-
-.auth-form input {
-  display: block;
-  width: 100%;
-  padding: 10px;
-  border: 1px solid #333;
-}
-
-.auth-form .input-bad {
-  border-color: #e60012;
-}
-
-.auth-form .big-add-btn {
-  margin-top: 24px;
-}

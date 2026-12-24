@@ -1,0 +1,109 @@
+<%- include("partials/header") %>
+    <div class="main-section">
+      <a href="#products">
+        <picture>
+          <source
+            media="(max-width: 767px)"
+            srcset="/assets/Main-img-mobile.jpg"
+          />
+          <img
+            class="main-image"
+            src="/assets/Main-img.avif"
+            alt="Explore the collection"
+          />
+        </picture>
+      </a>
+      <div class="main-content">
+        <h1>MEET YOUR NEW MUST-HAVE</h1>
+        <a href="#products"
+          ><button class="main-cta" type="button">SHOP NEW ARRIVALS</button></a
+        >
+      </div>
+    </div>
+
+    <div class="image-menu">
+      <div class="Women-link">
+        <a href="#products">
+          <img
+            class="Women-img"
+            src="/assets/Women.avif"
+            alt="Explore the women collection"
+          />
+        </a>
+        <h2>WOMEN</h2>
+      </div>
+
+      <div class="Men-link">
+        <a href="#products">
+          <img
+            class="Men-img"
+            src="/assets/Men.avif"
+            alt="Explore the men collection"
+          />
+        </a>
+        <h2>MEN</h2>
+      </div>
+
+      <div class="Men-link">
+        <a href="#products">
+          <img
+            class="Men-img"
+            src="/assets/Kids.avif"
+            alt="Explore the kids collection"
+          />
+        </a>
+        <h2>KIDS</h2>
+      </div>
+    </div>
+
+    <div class="products-section list-section" id="products">
+      <h2 class="section-title">NEW ARRIVALS</h2>
+      <div class="card-list">
+          <div class="big-card">
+            <div class="card-top">
+              <span class="new-tag">NEW</span>
+              <img class="heart" src="/assets/heart.svg" alt="heart" />
+            </div>
+            <a href="/products/rb2236">
+              <div class="card-img-box">
+                <img class="card-img" src="/assets/products/rb2236.jpg" alt="RB2236 sunglasses" />
+              </div>
+            </a>
+            <div class="card-text">
+              <p class="card-name">RB2236</p>
+              <p class="card-price">USD 184.00</p>
+            </div>
+          </div>
+          <div class="big-card">
+            <div class="card-top">
+              <span class="new-tag">NEW</span>
+              <img class="heart" src="/assets/heart.svg" alt="heart" />
+            </div>
+            <a href="/products/rb3791">
+              <div class="card-img-box">
+                <img class="card-img" src="/assets/products/rb3791.jpg" alt="RB3791 sunglasses" />
+              </div>
+            </a>
+            <div class="card-text">
+              <p class="card-name">RB3791</p>
+              <p class="card-price">USD 193.00</p>
+            </div>
+          </div>
+          <div class="big-card">
+            <div class="card-top">
+              <span class="new-tag">NEW</span>
+              <img class="heart" src="/assets/heart.svg" alt="heart" />
+            </div>
+            <a href="/products/rb2234">
+              <div class="card-img-box">
+                <img class="card-img" src="/assets/products/rb2234.jpg" alt="BRUNEL sunglasses" />
+              </div>
+            </a>
+            <div class="card-text">
+              <p class="card-name">BRUNEL</p>
+              <p class="card-price">USD 271.00</p>
+            </div>
+          </div>
+      </div>
+    </div>
+<%- include("partials/footer") %>
