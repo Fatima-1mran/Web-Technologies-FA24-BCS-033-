@@ -2,5 +2,33 @@
     <div class="cart-page">
       <%- include("../partials/adminbar") %>
       <h1 class="page-title">PRODUCTS</h1>
+      <%- include("../partials/messages") %>
+      <p><a class="add-btn card-link" href="/admin/products/new">Add new product</a></p>
+
+      <div class="table-responsive">
+        <table class="table align-middle">
+          <tr>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Actions</th>
+          </tr>
+          <% products.forEach(function (p) { %>
+            <tr>
+              <td><%= p.name %></td>
+              <td><%= p.category %></td>
+              <td>USD <%= p.price.toFixed(2) %></td>
+              <td><%= p.stock %></td>
+              <td class="d-flex gap-2">
+                <a class="add-btn card-link mt-0" href="/admin/products/<%= p._id %>/edit">Edit</a>
+                <form method="post" action="/admin/products/<%= p._id %>/delete">
+                  <button class="add-btn mt-0" type="submit">Delete</button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+        </table>
+      </div>
     </div>
 <%- include("../partials/footer") %>

@@ -1,0 +1,30 @@
+<%- include("../partials/header") %>
+    <div class="cart-page admin-small">
+      <%- include("../partials/adminbar") %>
+      <h1 class="page-title">PRODUCT FORM</h1>
+      <% errors.forEach(function (m) { %>
+        <p class="flash-error"><%= m %></p>
+      <% }) %>
+
+      <form class="admin-form" method="post" action="<%= action %>">
+        <label for="name">NAME</label>
+        <input id="name" type="text" name="name" value="<%= product.name %>" />
+        <label for="price">PRICE (USD)</label>
+        <input id="price" type="text" name="price" value="<%= product.price %>" />
+        <label for="category">CATEGORY</label>
+        <select id="category" name="category">
+          <option value="">Choose a category</option>
+          <% categories.forEach(function (c) { %>
+            <option value="<%= c %>" <%= c === product.category ? "selected" : "" %>><%= c %></option>
+          <% }) %>
+        </select>
+        <label for="image">IMAGE PATH (e.g. /assets/products/rb3791.jpg)</label>
+        <input id="image" type="text" name="image" value="<%= product.image %>" />
+        <label for="description">DESCRIPTION</label>
+        <textarea id="description" name="description" rows="3"><%= product.description %></textarea>
+        <label for="stock">STOCK</label>
+        <input id="stock" type="text" name="stock" value="<%= product.stock %>" />
+        <button class="big-add-btn" type="submit">SAVE</button>
+      </form>
+    </div>
+<%- include("../partials/footer") %>
