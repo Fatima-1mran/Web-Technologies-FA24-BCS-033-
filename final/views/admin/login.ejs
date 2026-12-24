@@ -1,0 +1,11 @@
+<%- include("../partials/header") %>
+    <div class="cart-page admin-small">
+      <h1 class="page-title">ADMIN LOGIN</h1>
+      <%- include("../partials/messages") %>
+      <form class="admin-form" method="post" action="/admin/login">
+        <label for="password">PASSWORD</label>
+        <input id="password" type="password" name="password" />
+        <button class="big-add-btn" type="submit">LOG IN</button>
+      </form>
+    </div>
+<%- include("../partials/footer") %>

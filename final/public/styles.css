@@ -1275,3 +1275,41 @@ body {
   background-color: #1f1f24;
   color: white;
 }
+
+.admin-small {
+  max-width: 460px;
+}
+
+.admin-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+}
+
+.admin-form label {
+  display: block;
+  margin-top: 16px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.admin-form input,
+.admin-form select,
+.admin-form textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #333;
+}
+
+.admin-form .big-add-btn {
+  margin-top: 24px;
+}
+
+.flash-success {
+  color: #187a2f;
+}
+
+.flash-error {
+  color: #e60012;
+}
