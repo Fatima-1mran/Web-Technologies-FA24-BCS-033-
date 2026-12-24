@@ -2,6 +2,8 @@
   <div class="card-top">
     <% if (p.stock === 0) { %>
       <span class="new-tag">Out of stock</span>
+    <% } else if (p.stock < lowStock) { %>
+      <span class="new-tag">Low stock</span>
     <% } else { %>
       <span></span>
     <% } %>

@@ -1243,3 +1243,35 @@ body {
   padding-top: 60px;
 }
 
+.search-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.search-form input,
+.search-form select {
+  padding: 10px;
+  border: 1px solid #333;
+  background-color: white;
+}
+
+.page-links {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.page-links a {
+  padding: 8px 14px;
+  border: 1px solid #1f1f24;
+  color: #1f1f24;
+  text-decoration: none;
+}
+
+.page-links a.current {
+  background-color: #1f1f24;
+  color: white;
+}
